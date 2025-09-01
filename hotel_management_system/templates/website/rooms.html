@@ -1,0 +1,200 @@
+{% extends "website/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Our Rooms" %} - {{ config.name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gray-900 py-24">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" 
+             alt="Luxury Rooms" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            {% trans "Our Luxury Rooms" %}
+        </h1>
+        <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+            {% trans "Experience unparalleled comfort in our thoughtfully designed accommodations" %}
+        </p>
+    </div>
+</section>
+
+<!-- Room Types Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Filter Tabs -->
+        <div class="flex justify-center mb-12">
+            <div class="bg-gray-100 rounded-full p-1 inline-flex" x-data="{ activeTab: 'all' }">
+                <button @click="activeTab = 'all'" 
+                        :class="activeTab === 'all' ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                        class="px-6 py-2 rounded-full font-medium transition-all">
+                    {% trans "All Rooms" %}
+                </button>
+                <button @click="activeTab = 'standard'" 
+                        :class="activeTab === 'standard' ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                        class="px-6 py-2 rounded-full font-medium transition-all">
+                    {% trans "Standard" %}
+                </button>
+                <button @click="activeTab = 'deluxe'" 
+                        :class="activeTab === 'deluxe' ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                        class="px-6 py-2 rounded-full font-medium transition-all">
+                    {% trans "Deluxe" %}
+                </button>
+                <button @click="activeTab = 'suite'" 
+                        :class="activeTab === 'suite' ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                        class="px-6 py-2 rounded-full font-medium transition-all">
+                    {% trans "Suites" %}
+                </button>
+            </div>
+        </div>
+
+        <!-- Room Cards Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {% for room in room_types %}
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="md:flex">
+                    <!-- Image -->
+                    <div class="md:w-1/2">
+                        <div class="relative h-64 md:h-full">
+                            <img src="{% if room.image %}{{ room.image }}{% else %}https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80{% endif %}" 
+                                 alt="{{ room.name }}" class="w-full h-full object-cover">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2">
+                                <span class="text-lg font-bold text-gray-900">
+                                    ${{ room.price }}
+                                    <span class="text-sm font-normal text-gray-600">/night</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">{{ room.name }}</h3>
+                        <p class="text-gray-600 mb-6">{{ room.description }}</p>
+                        
+                        <!-- Room Details -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-ruler-combined text-primary-600 mr-2"></i>
+                                <span class="text-sm text-gray-600">{{ room.size }}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-users text-primary-600 mr-2"></i>
+                                <span class="text-sm text-gray-600">{{ room.occupancy }} {% trans "guests" %}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Features -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-semibold text-gray-900 mb-3">{% trans "Features:" %}</h4>
+                            <div class="flex flex-wrap gap-2">
+                                {% for feature in room.features %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800">
+                                    {{ feature }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex space-x-4">
+                            <a href="{% url 'website:booking' %}?room_type={{ room.name }}" 
+                               class="flex-1 bg-primary-600 hover:bg-primary-700 text-white text-center px-6 py-3 rounded-lg font-medium transition-colors">
+                                {% trans "Book Now" %}
+                            </a>
+                            <button class="flex-1 border border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white text-center px-6 py-3 rounded-lg font-medium transition-colors">
+                                {% trans "View Details" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Amenities Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Room Amenities" %}
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                {% trans "Every room comes equipped with premium amenities to ensure your comfort" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <!-- Amenity Items -->
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-wifi text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Free WiFi" %}</h3>
+            </div>
+            
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-snowflake text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Air Conditioning" %}</h3>
+            </div>
+            
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-tv text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Smart TV" %}</h3>
+            </div>
+            
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-concierge-bell text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Room Service" %}</h3>
+            </div>
+            
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-bath text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Premium Bath" %}</h3>
+            </div>
+            
+            <div class="text-center p-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-full shadow-lg mb-4">
+                    <i class="fas fa-door-open text-primary-600 text-xl"></i>
+                </div>
+                <h3 class="text-sm font-medium text-gray-900">{% trans "Balcony" %}</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-16 bg-primary-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">
+            {% trans "Ready to Experience Luxury?" %}
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+            {% trans "Book your perfect room today and create unforgettable memories" %}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'website:booking' %}" 
+               class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-calendar-check mr-2"></i>
+                {% trans "Check Availability" %}
+            </a>
+            <a href="{% url 'website:contact' %}" 
+               class="border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-phone mr-2"></i>
+                {% trans "Call Us" %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

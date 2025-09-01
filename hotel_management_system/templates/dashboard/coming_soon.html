@@ -1,0 +1,87 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block page_subtitle %}
+<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+    {% trans "This feature is coming soon" %}
+</p>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex items-center justify-center min-h-96">
+    <div class="text-center">
+        <div class="mx-auto h-32 w-32 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mb-8">
+            <i class="fas fa-tools text-primary-600 dark:text-primary-400 text-4xl"></i>
+        </div>
+        
+        <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            {% trans "Coming Soon" %}
+        </h2>
+        
+        <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-md mx-auto">
+            {% trans "We're working hard to bring you this feature. It will be available in the next update." %}
+        </p>
+        
+        <div class="space-y-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 max-w-lg mx-auto">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+                    {{ title }}
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">
+                    {% trans "This module is part of our comprehensive Hotel Management System. Stay tuned for updates!" %}
+                </p>
+            </div>
+            
+            <div class="flex justify-center space-x-4">
+                <a href="{% url 'core:dashboard' %}" 
+                   class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    {% trans "Back to Dashboard" %}
+                </a>
+                
+                <a href="{% url 'core:settings' %}" 
+                   class="inline-flex items-center px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg transition-colors">
+                    <i class="fas fa-cog mr-2"></i>
+                    {% trans "Settings" %}
+                </a>
+            </div>
+        </div>
+        
+        <!-- Progress indicators -->
+        <div class="mt-12 max-w-md mx-auto">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                <h4 class="text-sm font-medium text-gray-900 dark:text-white mb-3">
+                    {% trans "Development Progress" %}
+                </h4>
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-600 dark:text-gray-400">{% trans "Core System" %}</span>
+                        <span class="text-green-600 dark:text-green-400">{% trans "Complete" %}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                    
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-600 dark:text-gray-400">{% trans "User Management" %}</span>
+                        <span class="text-green-600 dark:text-green-400">{% trans "Complete" %}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                    
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-600 dark:text-gray-400">{{ title }}</span>
+                        <span class="text-yellow-600 dark:text-yellow-400">{% trans "In Progress" %}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

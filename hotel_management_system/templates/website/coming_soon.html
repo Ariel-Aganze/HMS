@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} - {% trans "Coming Soon" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-primary-50 to-primary-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-lg w-full text-center">
+        <!-- Logo -->
+        <div class="mb-8">
+            {% if hotel_config.logo %}
+                <img src="{{ hotel_config.logo.url }}" alt="{{ hotel_name }}" class="mx-auto h-16 w-auto">
+            {% else %}
+                <div class="mx-auto h-16 w-16 bg-primary-600 rounded-full flex items-center justify-center">
+                    <i class="fas fa-hotel text-white text-2xl"></i>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Main Content -->
+        <div class="bg-white dark:bg-gray-800 shadow-2xl rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
+            <div class="mb-8">
+                <div class="mx-auto h-24 w-24 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-rocket text-primary-600 dark:text-primary-400 text-3xl"></i>
+                </div>
+                
+                <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    {% trans "Coming Soon" %}
+                </h1>
+                
+                <h2 class="text-xl text-primary-600 dark:text-primary-400 font-semibold mb-6">
+                    {{ title }}
+                </h2>
+                
+                <p class="text-gray-600 dark:text-gray-400 mb-8">
+                    {% trans "We're building something amazing for" %} <strong>{{ hotel_name }}</strong>. 
+                    {% trans "Our new website will feature beautiful rooms, seamless booking, and exceptional service." %}
+                </p>
+            </div>
+            
+            <!-- Features Preview -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <div class="flex items-center space-x-3 text-left">
+                    <div class="flex-shrink-0 w-8 h-8 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-bed text-green-600 dark:text-green-400"></i>
+                    </div>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">{% trans "Room Booking" %}</span>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-left">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-calendar text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">{% trans "Real-time Availability" %}</span>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-left">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-credit-card text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">{% trans "Secure Payments" %}</span>
+                </div>
+                
+                <div class="flex items-center space-x-3 text-left">
+                    <div class="flex-shrink-0 w-8 h-8 bg-yellow-100 dark:bg-yellow-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-concierge-bell text-yellow-600 dark:text-yellow-400"></i>
+                    </div>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">{% trans "Premium Services" %}</span>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    {% trans "For reservations and inquiries:" %}
+                </p>
+                
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-phone text-primary-600 dark:text-primary-400"></i>
+                        <span class="text-gray-900 dark:text-white">{{ hotel_config.phone }}</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-envelope text-primary-600 dark:text-primary-400"></i>
+                        <span class="text-gray-900 dark:text-white">{{ hotel_config.email }}</span>
+                    </div>
+                    
+                    {% if hotel_config.address %}
+                    <div class="flex items-center justify-center space-x-2">
+                        <i class="fas fa-map-marker-alt text-primary-600 dark:text-primary-400"></i>
+                        <span class="text-gray-900 dark:text-white text-center">{{ hotel_config.address }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Management Portal Link -->
+        <div class="mt-8">
+            <a href="{% url 'accounts:login' %}" 
+               class="inline-flex items-center space-x-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 text-sm font-medium">
+                <i class="fas fa-user-shield"></i>
+                <span>{% trans "Staff Portal" %}</span>
+            </a>
+        </div>
+        
+        <!-- Language Toggle -->
+        <div class="mt-6">
+            <div class="flex justify-center space-x-4">
+                <form method="post" action="{% url 'set_language' %}" class="inline">
+                    {% csrf_token %}
+                    <input name="language" type="hidden" value="en">
+                    <button type="submit" 
+                            class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 {% if LANGUAGE_CODE == 'en' %}font-medium text-primary-600 dark:text-primary-400{% endif %}">
+                        English
+                    </button>
+                </form>
+                <span class="text-gray-300 dark:text-gray-600">|</span>
+                <form method="post" action="{% url 'set_language' %}" class="inline">
+                    {% csrf_token %}
+                    <input name="language" type="hidden" value="fr">
+                    <button type="submit" 
+                            class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 {% if LANGUAGE_CODE == 'fr' %}font-medium text-primary-600 dark:text-primary-400{% endif %}">
+                        Français
+                    </button>
+                </form>
+                <span class="text-gray-300 dark:text-gray-600">|</span>
+                <form method="post" action="{% url 'set_language' %}" class="inline">
+                    {% csrf_token %}
+                    <input name="language" type="hidden" value="sw">
+                    <button type="submit" 
+                            class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 {% if LANGUAGE_CODE == 'sw' %}font-medium text-primary-600 dark:text-primary-400{% endif %}">
+                        Kiswahili
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+                © {{ "now"|date:"Y" }} {{ hotel_name }}. {% trans "All rights reserved." %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

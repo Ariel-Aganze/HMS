@@ -1,0 +1,317 @@
+{% extends "dashboard/base.html" %}
+{% load i18n humanize %}
+
+{% block page_title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block page_subtitle %}
+<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+    {% trans "Overview of your hotel operations" %}
+</p>
+{% endblock %}
+
+{% block dashboard_content %}
+<!-- Statistics Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Rooms -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-8 h-8 bg-blue-500 rounded-md flex items-center justify-center">
+                        <i class="fas fa-bed text-white"></i>
+                    </div>
+                </div>
+                <div class="ml-4 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">
+                            {% trans "Total Rooms" %}
+                        </dt>
+                        <dd class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ stats.total_rooms }}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Occupancy Rate -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-8 h-8 bg-green-500 rounded-md flex items-center justify-center">
+                        <i class="fas fa-chart-pie text-white"></i>
+                    </div>
+                </div>
+                <div class="ml-4 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">
+                            {% trans "Occupancy Rate" %}
+                        </dt>
+                        <dd class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ stats.occupancy_rate }}%
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Check-ins -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-8 h-8 bg-yellow-500 rounded-md flex items-center justify-center">
+                        <i class="fas fa-sign-in-alt text-white"></i>
+                    </div>
+                </div>
+                <div class="ml-4 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">
+                            {% trans "Today's Check-ins" %}
+                        </dt>
+                        <dd class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ stats.todays_checkins }}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Check-outs -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-8 h-8 bg-red-500 rounded-md flex items-center justify-center">
+                        <i class="fas fa-sign-out-alt text-white"></i>
+                    </div>
+                </div>
+                <div class="ml-4 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 truncate">
+                            {% trans "Today's Check-outs" %}
+                        </dt>
+                        <dd class="text-2xl font-bold text-gray-900 dark:text-white">
+                            {{ stats.todays_checkouts }}
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Room Status Overview -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <!-- Available Rooms -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {% trans "Available Rooms" %}
+                    </p>
+                    <p class="text-3xl font-bold text-green-600 dark:text-green-400">
+                        {{ stats.available_rooms }}
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                    <i class="fas fa-check-circle text-green-600 dark:text-green-400 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Occupied Rooms -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {% trans "Occupied Rooms" %}
+                    </p>
+                    <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                        {{ stats.occupied_rooms }}
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                    <i class="fas fa-users text-blue-600 dark:text-blue-400 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Customers -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
+                        {% trans "Total Customers" %}
+                    </p>
+                    <p class="text-3xl font-bold text-purple-600 dark:text-purple-400">
+                        {{ stats.total_customers }}
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-friends text-purple-600 dark:text-purple-400 text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Reservations -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {% trans "Recent Reservations" %}
+            </h3>
+        </div>
+        <div class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for reservation in recent_reservations %}
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        {% if reservation.customer.avatar %}
+                            <img src="{{ reservation.customer.avatar.url }}" alt="{{ reservation.customer.get_full_name }}" 
+                                 class="w-10 h-10 rounded-full object-cover">
+                        {% else %}
+                            <div class="w-10 h-10 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                <span class="text-gray-700 dark:text-gray-300 font-medium">
+                                    {{ reservation.customer.first_name|first|default:"G" }}{{ reservation.customer.last_name|first|default:"U" }}
+                                </span>
+                            </div>
+                        {% endif %}
+                        <div>
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">
+                                {{ reservation.customer.get_full_name|default:"Guest" }}
+                            </p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                {% if reservation.room %}
+                                    {{ reservation.room.number }} - {{ reservation.room.room_type.name }}
+                                {% else %}
+                                    {% trans "Room assignment pending" %}
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-flex px-2 py-1 text-xs font-medium rounded-full
+                            {% if reservation.status == 'confirmed' %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200
+                            {% elif reservation.status == 'pending' %}bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200
+                            {% elif reservation.status == 'checked_in' %}bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200
+                            {% else %}bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200{% endif %}">
+                            {{ reservation.get_status_display }}
+                        </span>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                            {{ reservation.created_at|timesince }} ago
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="p-6 text-center text-gray-500 dark:text-gray-400">
+                {% trans "No recent reservations" %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="px-6 py-3 border-t border-gray-200 dark:border-gray-700">
+            <a href="{% url 'reservations:list' %}" 
+               class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline">
+                {% trans "View all reservations" %} →
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {% trans "Recent Activity" %}
+            </h3>
+        </div>
+        <div class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for activity in recent_activities %}
+            <div class="p-6">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                        {% if activity.user.avatar %}
+                            <img src="{{ activity.user.avatar.url }}" alt="{{ activity.user.get_full_name }}" 
+                                 class="w-8 h-8 rounded-full object-cover">
+                        {% else %}
+                            <div class="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center">
+                                <span class="text-xs text-gray-700 dark:text-gray-300 font-medium">
+                                    {{ activity.user.first_name|first|default:activity.user.username|first }}
+                                </span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-gray-900 dark:text-white">
+                            <span class="font-medium">{{ activity.user.get_full_name }}</span>
+                            {{ activity.get_action_display|lower }}
+                            <span class="font-medium">{{ activity.object_repr }}</span>
+                        </p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            {{ activity.timestamp|timesince }} ago
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="p-6 text-center text-gray-500 dark:text-gray-400">
+                {% trans "No recent activity" %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="px-6 py-3 border-t border-gray-200 dark:border-gray-700">
+            <a href="{% url 'core:activity_logs' %}" 
+               class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline">
+                {% trans "View all activity" %} →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="mt-8">
+    <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+                {% trans "Quick Actions" %}
+            </h3>
+        </div>
+        <div class="p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="{% url 'reservations:create' %}" 
+                   class="flex items-center justify-center p-4 bg-primary-50 dark:bg-primary-900 text-primary-600 dark:text-primary-400 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-800 transition-colors">
+                    <i class="fas fa-plus mr-2"></i>
+                    {% trans "New Reservation" %}
+                </a>
+                <a href="{% url 'rooms:list' %}" 
+                   class="flex items-center justify-center p-4 bg-green-50 dark:bg-green-900 text-green-600 dark:text-green-400 rounded-lg hover:bg-green-100 dark:hover:bg-green-800 transition-colors">
+                    <i class="fas fa-bed mr-2"></i>
+                    {% trans "Manage Rooms" %}
+                </a>
+                <a href="{% url 'customers:create' %}" 
+                   class="flex items-center justify-center p-4 bg-blue-50 dark:bg-blue-900 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-800 transition-colors">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    {% trans "Add Customer" %}
+                </a>
+                <a href="{% url 'core:settings' %}" 
+                   class="flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors">
+                    <i class="fas fa-cog mr-2"></i>
+                    {% trans "Settings" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

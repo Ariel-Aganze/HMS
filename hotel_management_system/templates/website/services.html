@@ -1,0 +1,274 @@
+{% extends "website/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Our Services" %} - {{ config.name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gray-900 py-24">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2080&q=80" 
+             alt="Hotel Services" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            {% trans "Premium Services" %}
+        </h1>
+        <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+            {% trans "Discover our world-class amenities and exceptional services designed for your comfort" %}
+        </p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {% for service in services %}
+            <div class="group" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:"100" }}">
+                <div class="relative overflow-hidden rounded-2xl shadow-xl">
+                    <img src="{% if service.image %}{{ service.image }}{% else %}https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80{% endif %}" 
+                         alt="{{ service.name }}" 
+                         class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    
+                    <!-- Service Icon -->
+                    <div class="absolute top-6 left-6">
+                        <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                            <i class="{{ service.icon }} text-white text-xl"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Content -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">{{ service.name }}</h3>
+                        <p class="text-gray-200 leading-relaxed">{{ service.description }}</p>
+                        <div class="mt-4">
+                            <button class="text-white font-medium hover:text-primary-300 transition-colors">
+                                {% trans "Learn More" %} <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant Highlight -->
+<section class="py-20 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-bold mb-6">
+                    {% trans "Culinary Excellence" %}
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    {% trans "Experience innovative cuisine crafted by our award-winning chefs using the finest local and international ingredients." %}
+                </p>
+                
+                <!-- Restaurant Features -->
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary-400 mr-3"></i>
+                        <span>{% trans "Award-winning chef" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary-400 mr-3"></i>
+                        <span>{% trans "Farm-to-table ingredients" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary-400 mr-3"></i>
+                        <span>{% trans "Extensive wine collection" %}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-primary-400 mr-3"></i>
+                        <span>{% trans "Private dining available" %}</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                        {% trans "View Menu" %}
+                    </button>
+                    <button class="border border-white text-white hover:bg-white hover:text-gray-900 px-8 py-3 rounded-lg font-medium transition-colors">
+                        {% trans "Make Reservation" %}
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                     alt="Restaurant" class="rounded-2xl shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 bg-white rounded-xl shadow-xl p-6">
+                    <div class="flex items-center space-x-2">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="font-semibold text-gray-900">5.0</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-1">{% trans "Excellent cuisine" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Spa & Wellness -->
+<section class="py-20 bg-gradient-to-br from-primary-50 to-purple-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="relative" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                     alt="Spa" class="rounded-2xl shadow-2xl">
+                <div class="absolute top-6 left-6 bg-white/90 backdrop-blur-sm rounded-full px-4 py-2">
+                    <span class="text-sm font-semibold text-gray-900">{% trans "Spa & Wellness" %}</span>
+                </div>
+            </div>
+            
+            <div data-aos="fade-left">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">
+                    {% trans "Rejuvenate Your Senses" %}
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    {% trans "Escape to our tranquil spa and wellness center, where expert therapists provide personalized treatments in a serene environment." %}
+                </p>
+                
+                <!-- Spa Services -->
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="text-center p-4 bg-white rounded-xl shadow-md">
+                        <i class="fas fa-leaf text-primary-600 text-2xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-900">{% trans "Aromatherapy" %}</h3>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-xl shadow-md">
+                        <i class="fas fa-hands text-primary-600 text-2xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-900">{% trans "Massage Therapy" %}</h3>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-xl shadow-md">
+                        <i class="fas fa-eye text-primary-600 text-2xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-900">{% trans "Facial Treatments" %}</h3>
+                    </div>
+                    <div class="text-center p-4 bg-white rounded-xl shadow-md">
+                        <i class="fas fa-water text-primary-600 text-2xl mb-2"></i>
+                        <h3 class="font-semibold text-gray-900">{% trans "Hydrotherapy" %}</h3>
+                    </div>
+                </div>
+                
+                <button class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+                    {% trans "Book Treatment" %}
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Amenities Grid -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Hotel Amenities" %}
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                {% trans "Everything you need for a perfect stay" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Amenity Cards -->
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-swimming-pool text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Swimming Pool" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Infinity pool with city views" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="100">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-dumbbell text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Fitness Center" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "24/7 state-of-the-art gym" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-car text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Valet Parking" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Complimentary valet service" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="300">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-plane text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Airport Transfer" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Luxury transportation service" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="400">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-briefcase text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Business Center" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Meeting rooms and office facilities" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="500">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-baby text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Kids Club" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Supervised activities for children" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="600">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-gift text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Gift Shop" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Souvenirs and luxury items" %}</p>
+            </div>
+            
+            <div class="text-center p-6 bg-white rounded-xl shadow-lg hover-lift" data-aos="fade-up" data-aos-delay="700">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-shield-alt text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "24/7 Security" %}</h3>
+                <p class="text-gray-600 text-sm">{% trans "Professional security service" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-16 bg-primary-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">
+            {% trans "Experience Our Premium Services" %}
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+            {% trans "Book your stay today and enjoy world-class amenities and exceptional service" %}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'website:booking' %}" 
+               class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-calendar-check mr-2"></i>
+                {% trans "Book Now" %}
+            </a>
+            <a href="{% url 'website:contact' %}" 
+               class="border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                <i class="fas fa-phone mr-2"></i>
+                {% trans "Contact Us" %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

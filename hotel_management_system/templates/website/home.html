@@ -1,0 +1,487 @@
+{% extends "website/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ config.name }} - {% trans "Luxury Hotel Experience" %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image/Video -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10"></div>
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+             alt="Luxury Hotel" 
+             class="w-full h-full object-cover">
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/10 backdrop-blur-md transition-all duration-300" 
+         x-data="{ scrolled: false }" 
+         x-init="window.addEventListener('scroll', () => scrolled = window.scrollY > 50)"
+         :class="{ 'bg-white shadow-lg': scrolled }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    {% if config.logo %}
+                        <img src="{{ config.logo.url }}" alt="{{ config.name }}" class="h-10 w-auto">
+                    {% else %}
+                        <div class="text-2xl font-bold text-white" :class="{ 'text-gray-900': scrolled }">
+                            {{ config.name|truncatechars:15 }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-gray-300 transition-colors" :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">{% trans "Home" %}</a>
+                    <a href="{% url 'website:rooms' %}" class="text-white hover:text-gray-300 transition-colors" :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">{% trans "Rooms" %}</a>
+                    <a href="{% url 'website:services' %}" class="text-white hover:text-gray-300 transition-colors" :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">{% trans "Services" %}</a>
+                    <a href="{% url 'website:about' %}" class="text-white hover:text-gray-300 transition-colors" :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">{% trans "About" %}</a>
+                    <a href="{% url 'website:contact' %}" class="text-white hover:text-gray-300 transition-colors" :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">{% trans "Contact" %}</a>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <!-- Dark mode toggle -->
+                    <button @click="toggleDarkMode()" 
+                            class="text-white hover:text-gray-300 transition-colors" 
+                            :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">
+                        <i class="fas fa-moon" x-show="!darkMode"></i>
+                        <i class="fas fa-sun" x-show="darkMode"></i>
+                    </button>
+                    
+                    <!-- Sign In Button -->
+                    <a href="{% url 'accounts:login' %}" 
+                       class="text-white hover:text-gray-300 transition-colors font-medium" 
+                       :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">
+                        <i class="fas fa-sign-in-alt mr-1"></i>
+                        {% trans "Sign In" %}
+                    </a>
+                    
+                    <!-- Sign Up / Book Now Button -->
+                    <a href="{% url 'accounts:register' %}?next={% url 'website:booking' %}" 
+                       class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-full font-medium transition-colors">
+                        {% trans "Sign Up & Book" %}
+                    </a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open" 
+                                class="text-white hover:text-gray-300 transition-colors" 
+                                :class="{ 'text-gray-700 hover:text-gray-900': scrolled }">
+                            <i class="fas fa-globe mr-1"></i>
+                            {{ LANGUAGE_CODE|upper }}
+                        </button>
+                        <div x-show="open" @click.away="open = false" 
+                             x-transition
+                             class="absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+                            <a href="#" onclick="setLanguage('en')" 
+                               class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">English</a>
+                            <a href="#" onclick="setLanguage('fr')" 
+                               class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Français</a>
+                            <a href="#" onclick="setLanguage('sw')" 
+                               class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">Kiswahili</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button class="md:hidden text-white" :class="{ 'text-gray-700': scrolled }" x-data="{ mobileMenuOpen: false }" @click="mobileMenuOpen = !mobileMenuOpen">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Content -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                {{ hero_title }}
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-12 leading-relaxed">
+                {{ hero_subtitle }}
+            </p>
+            
+            <!-- Booking Widget -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 shadow-2xl max-w-5xl mx-auto">
+                <form action="{% url 'website:booking' %}" method="get" class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                    <!-- Check-in Date -->
+                    <div class="text-left">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            {% trans "Arrival Date" %}
+                        </label>
+                        <input type="date" name="check_in" value="{{ check_in_date }}" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                    </div>
+                    
+                    <!-- Check-out Date -->
+                    <div class="text-left">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            {% trans "Departure Date" %}
+                        </label>
+                        <input type="date" name="check_out" value="{{ check_out_date }}" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                    </div>
+                    
+                    <!-- Adults -->
+                    <div class="text-left">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-2"></i>
+                            {% trans "Adults" %}
+                        </label>
+                        <select name="adults" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            {% for i in "12345678" %}
+                                <option value="{{ forloop.counter }}" {% if forloop.counter == adults %}selected{% endif %}>
+                                    {{ forloop.counter }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Children -->
+                    <div class="text-left">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-child mr-2"></i>
+                            {% trans "Children" %}
+                        </label>
+                        <select name="children" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            {% for i in "01234" %}
+                                <option value="{{ forloop.counter0 }}" {% if forloop.counter0 == children %}selected{% endif %}>
+                                    {{ forloop.counter0 }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Search Button -->
+                    <div class="text-left">
+                        <label class="block text-sm font-medium text-gray-700 mb-2 opacity-0">
+                            {% trans "Search" %}
+                        </label>
+                        <button type="submit" 
+                                class="w-full bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center">
+                            <i class="fas fa-search mr-2"></i>
+                            {% trans "Check Availability" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div class="animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl opacity-70"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Experience Unmatched Luxury" %}
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                {% trans "Discover our world-class amenities and exceptional service that make every stay unforgettable" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
+                    <i class="fas fa-concierge-bell text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">{% trans "24/7 Concierge" %}</h3>
+                <p class="text-gray-600">{% trans "Our dedicated concierge team is available around the clock to assist with all your needs" %}</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
+                    <i class="fas fa-wifi text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">{% trans "Free High-Speed WiFi" %}</h3>
+                <p class="text-gray-600">{% trans "Stay connected with complimentary high-speed internet throughout the property" %}</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="text-center p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
+                    <i class="fas fa-swimming-pool text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">{% trans "Infinity Pool" %}</h3>
+                <p class="text-gray-600">{% trans "Relax and unwind in our stunning infinity pool with panoramic city views" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms Preview Section -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Our Luxury Accommodations" %}
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                {% trans "Each room is thoughtfully designed to provide the perfect blend of comfort and elegance" %}
+            </p>
+            <a href="{% url 'website:rooms' %}" 
+               class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium">
+                {% trans "View All Rooms" %}
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Room Type 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80" 
+                         alt="Standard Room" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                        <span class="text-sm font-semibold text-gray-900">$150<span class="text-gray-600">/night</span></span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">{% trans "Standard Room" %}</h3>
+                    <p class="text-gray-600 mb-4">{% trans "Comfortable elegance with modern amenities and city views" %}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                            <span><i class="fas fa-ruler-combined mr-1"></i>25 m²</span>
+                            <span><i class="fas fa-users mr-1"></i>2 {% trans "guests" %}</span>
+                        </div>
+                        <a href="{% url 'website:booking' %}" class="text-primary-600 hover:text-primary-700 font-medium">
+                            {% trans "Book Now" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room Type 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80" 
+                         alt="Deluxe Suite" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                        <span class="text-sm font-semibold text-gray-900">$280<span class="text-gray-600">/night</span></span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">{% trans "Deluxe Suite" %}</h3>
+                    <p class="text-gray-600 mb-4">{% trans "Spacious suite with separate living area and premium amenities" %}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                            <span><i class="fas fa-ruler-combined mr-1"></i>45 m²</span>
+                            <span><i class="fas fa-users mr-1"></i>4 {% trans "guests" %}</span>
+                        </div>
+                        <a href="{% url 'website:booking' %}" class="text-primary-600 hover:text-primary-700 font-medium">
+                            {% trans "Book Now" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room Type 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80" 
+                         alt="Presidential Suite" class="w-full h-64 object-cover">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                        <span class="text-sm font-semibold text-gray-900">$500<span class="text-gray-600">/night</span></span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">{% trans "Presidential Suite" %}</h3>
+                    <p class="text-gray-600 mb-4">{% trans "Ultimate luxury with panoramic views and exclusive services" %}</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4 text-sm text-gray-500">
+                            <span><i class="fas fa-ruler-combined mr-1"></i>80 m²</span>
+                            <span><i class="fas fa-users mr-1"></i>6 {% trans "guests" %}</span>
+                        </div>
+                        <a href="{% url 'website:booking' %}" class="text-primary-600 hover:text-primary-700 font-medium">
+                            {% trans "Book Now" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Restaurant Section -->
+<section class="py-20 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-6">
+                    {% trans "A World-Class Restaurant Inside Each Of Our Resorts" %}
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    {% trans "Experience culinary excellence with our award-winning chefs who create innovative dishes using the finest local and international ingredients." %}
+                </p>
+                <a href="{% url 'website:services' %}" 
+                   class="inline-flex items-center bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-medium transition-colors">
+                    {% trans "Explore Our Dining" %}
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Restaurant" class="rounded-2xl shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary-600/20 to-transparent rounded-2xl"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "What Our Guests Say" %}
+            </h2>
+            <p class="text-xl text-gray-600">
+                {% trans "Read reviews from our satisfied guests" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                    "{% trans 'Exceptional service and luxurious accommodations. The staff went above and beyond to make our stay memorable.' %}"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-900">John Smith</h4>
+                        <p class="text-gray-500 text-sm">Business Traveler</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                    "{% trans 'Beautiful rooms with stunning views. The restaurant serves incredible food. Highly recommended!' %}"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b776?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-900">Sarah Johnson</h4>
+                        <p class="text-gray-500 text-sm">Vacation Guest</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 italic">
+                    "{% trans 'Perfect location, impeccable service, and attention to detail. Will definitely return!' %}"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Guest" class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-900">Michael Davis</h4>
+                        <p class="text-gray-500 text-sm">Weekend Getaway</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-16 bg-primary-600">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">
+            {% trans "Stay Updated with Our Latest Offers" %}
+        </h2>
+        <p class="text-xl text-primary-100 mb-8">
+            {% trans "Subscribe to our newsletter and be the first to know about exclusive deals and events" %}
+        </p>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input type="email" placeholder="{% trans 'Enter your email address' %}" 
+                   class="flex-1 px-4 py-3 rounded-lg focus:ring-2 focus:ring-white focus:outline-none">
+            <button type="submit" 
+                    class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-medium transition-colors">
+                {% trans "Subscribe" %}
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Language Forms (Hidden) -->
+<form id="language-form-en" method="post" action="{% url 'set_language' %}" style="display: none;">
+    {% csrf_token %}
+    <input name="language" type="hidden" value="en">
+</form>
+<form id="language-form-fr" method="post" action="{% url 'set_language' %}" style="display: none;">
+    {% csrf_token %}
+    <input name="language" type="hidden" value="fr">
+</form>
+<form id="language-form-sw" method="post" action="{% url 'set_language' %}" style="display: none;">
+    {% csrf_token %}
+    <input name="language" type="hidden" value="sw">
+</form>
+
+<script>
+function setLanguage(lang) {
+    document.getElementById('language-form-' + lang).submit();
+}
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

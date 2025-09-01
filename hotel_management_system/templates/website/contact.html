@@ -1,0 +1,390 @@
+{% extends "website/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Contact Us" %} - {{ config.name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gray-900 py-20">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+             alt="Contact Us" class="w-full h-full object-cover opacity-50">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">
+            {% trans "Get in Touch" %}
+        </h1>
+        <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+            {% trans "We're here to help make your stay perfect. Contact us anytime." %}
+        </p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Contact Information -->
+            <div class="lg:col-span-1" data-aos="fade-right">
+                <h2 class="text-2xl font-bold text-gray-900 mb-8">{% trans "Contact Information" %}</h2>
+                
+                <div class="space-y-6">
+                    <!-- Address -->
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-primary-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">{% trans "Address" %}</h3>
+                            <p class="text-gray-600 mt-1">{{ config.address }}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-primary-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">{% trans "Phone" %}</h3>
+                            <p class="text-gray-600 mt-1">
+                                <a href="tel:{{ config.phone }}" class="hover:text-primary-600 transition-colors">
+                                    {{ config.phone }}
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-primary-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">{% trans "Email" %}</h3>
+                            <p class="text-gray-600 mt-1">
+                                <a href="mailto:{{ config.email }}" class="hover:text-primary-600 transition-colors">
+                                    {{ config.email }}
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Website -->
+                    {% if config.website %}
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-globe text-primary-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">{% trans "Website" %}</h3>
+                            <p class="text-gray-600 mt-1">
+                                <a href="{{ config.website }}" target="_blank" class="hover:text-primary-600 transition-colors">
+                                    {{ config.website }}
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Social Media -->
+                <div class="mt-12">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">{% trans "Follow Us" %}</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-600 hover:bg-primary-700 text-white rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-600 hover:bg-primary-700 text-white rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-600 hover:bg-primary-700 text-white rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-600 hover:bg-primary-700 text-white rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="lg:col-span-2" data-aos="fade-left">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8">{% trans "Send us a Message" %}</h2>
+                    
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                    {% trans "Full Name" %}
+                                </label>
+                                <input type="text" id="name" name="name" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                    {% trans "Email Address" %}
+                                </label>
+                                <input type="email" id="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Subject" %}
+                            </label>
+                            <select id="subject" name="subject" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <option value="">{% trans "Select a subject" %}</option>
+                                <option value="reservation">{% trans "Reservation Inquiry" %}</option>
+                                <option value="event">{% trans "Event Planning" %}</option>
+                                <option value="feedback">{% trans "Feedback" %}</option>
+                                <option value="complaint">{% trans "Complaint" %}</option>
+                                <option value="other">{% trans "Other" %}</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                                {% trans "Message" %}
+                            </label>
+                            <textarea id="message" name="message" rows="6" required
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                      placeholder="{% trans 'Please describe your inquiry or message...' %}"></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" name="terms" required
+                                   class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded">
+                            <label for="terms" class="ml-2 text-sm text-gray-600">
+                                {% trans "I agree to the privacy policy and terms of service" %}
+                            </label>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            {% trans "Send Message" %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                {% trans "Find Us" %}
+            </h2>
+            <p class="text-lg text-gray-600">
+                {% trans "Located in the heart of the city with easy access to major attractions" %}
+            </p>
+        </div>
+        
+        <!-- Map Placeholder -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="h-96 bg-gray-200 flex items-center justify-center relative">
+                <!-- Interactive Map Placeholder -->
+                <div class="text-center">
+                    <i class="fas fa-map-marked-alt text-gray-400 text-6xl mb-4"></i>
+                    <h3 class="text-lg font-semibold text-gray-600 mb-2">{% trans "Interactive Map" %}</h3>
+                    <p class="text-gray-500">{% trans "Click to view directions" %}</p>
+                </div>
+                
+                <!-- Map Overlay with Hotel Info -->
+                <div class="absolute bottom-4 left-4 bg-white rounded-lg shadow-lg p-4 max-w-sm">
+                    <h4 class="font-semibold text-gray-900">{{ config.name }}</h4>
+                    <p class="text-sm text-gray-600">{{ config.address }}</p>
+                    <a href="https://maps.google.com/?q={{ config.address|urlencode }}" 
+                       target="_blank" 
+                       class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                        {% trans "Get Directions" %} <i class="fas fa-external-link-alt ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Operating Hours -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                {% trans "Operating Hours" %}
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Reception -->
+            <div class="text-center p-6 bg-gray-50 rounded-xl">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-concierge-bell text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Reception" %}</h3>
+                <p class="text-gray-600">{% trans "24/7 Available" %}</p>
+            </div>
+            
+            <!-- Restaurant -->
+            <div class="text-center p-6 bg-gray-50 rounded-xl">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-utensils text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Restaurant" %}</h3>
+                <div class="text-sm text-gray-600">
+                    <p>{% trans "Breakfast: 6:30 - 10:30" %}</p>
+                    <p>{% trans "Lunch: 12:00 - 15:00" %}</p>
+                    <p>{% trans "Dinner: 18:00 - 22:00" %}</p>
+                </div>
+            </div>
+            
+            <!-- Spa -->
+            <div class="text-center p-6 bg-gray-50 rounded-xl">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-4">
+                    <i class="fas fa-spa text-primary-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Spa & Wellness" %}</h3>
+                <p class="text-gray-600">{% trans "9:00 - 21:00 Daily" %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                {% trans "Frequently Asked Questions" %}
+            </h2>
+            <p class="text-lg text-gray-600">
+                {% trans "Quick answers to common questions" %}
+            </p>
+        </div>
+        
+        <div class="space-y-6" x-data="{ activeTab: null }">
+            <!-- FAQ Item 1 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button @click="activeTab = activeTab === 1 ? null : 1"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        {% trans "What are the check-in and check-out times?" %}
+                    </h3>
+                    <i class="fas fa-chevron-down transform transition-transform" :class="{ 'rotate-180': activeTab === 1 }"></i>
+                </button>
+                <div x-show="activeTab === 1" x-transition class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        {% trans "Check-in time is 3:00 PM and check-out time is 12:00 PM. Early check-in and late check-out may be available upon request and subject to availability." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button @click="activeTab = activeTab === 2 ? null : 2"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        {% trans "Do you offer airport transportation?" %}
+                    </h3>
+                    <i class="fas fa-chevron-down transform transition-transform" :class="{ 'rotate-180': activeTab === 2 }"></i>
+                </button>
+                <div x-show="activeTab === 2" x-transition class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        {% trans "Yes, we provide luxury airport transportation service. Please contact our concierge team to arrange pickup and drop-off services." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button @click="activeTab = activeTab === 3 ? null : 3"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        {% trans "Is WiFi available throughout the hotel?" %}
+                    </h3>
+                    <i class="fas fa-chevron-down transform transition-transform" :class="{ 'rotate-180': activeTab === 3 }"></i>
+                </button>
+                <div x-show="activeTab === 3" x-transition class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        {% trans "Yes, complimentary high-speed WiFi is available throughout the hotel, including all rooms, lobby, restaurant, and common areas." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button @click="activeTab = activeTab === 4 ? null : 4"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        {% trans "What is your cancellation policy?" %}
+                    </h3>
+                    <i class="fas fa-chevron-down transform transition-transform" :class="{ 'rotate-180': activeTab === 4 }"></i>
+                </button>
+                <div x-show="activeTab === 4" x-transition class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        {% trans "Reservations can be cancelled up to 24 hours before arrival without penalty. Cancellations made within 24 hours of arrival are subject to a one-night charge." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <button @click="activeTab = activeTab === 5 ? null : 5"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                        {% trans "Do you accommodate special dietary requirements?" %}
+                    </h3>
+                    <i class="fas fa-chevron-down transform transition-transform" :class="{ 'rotate-180': activeTab === 5 }"></i>
+                </button>
+                <div x-show="activeTab === 5" x-transition class="px-6 pb-4">
+                    <p class="text-gray-600">
+                        {% trans "Yes, our restaurant can accommodate various dietary requirements including vegetarian, vegan, gluten-free, and other special needs. Please inform us at the time of booking." %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Contact -->
+<section class="py-12 bg-red-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <i class="fas fa-phone-alt text-red-500 text-3xl mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">
+                {% trans "24/7 Emergency Contact" %}
+            </h2>
+            <p class="text-gray-600 mb-6">
+                {% trans "For urgent matters or emergencies, please contact us immediately" %}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:{{ config.phone }}" 
+                   class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    {% trans "Call Now" %}
+                </a>
+                <a href="mailto:{{ config.email }}" 
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-8 py-3 rounded-lg font-medium transition-colors inline-flex items-center justify-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    {% trans "Email Us" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

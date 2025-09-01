@@ -1,0 +1,399 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE }}" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}{{ config.name }} - Experience luxury hospitality with world-class amenities and exceptional service.{% endblock %}">
+    <meta name="keywords" content="hotel, luxury, accommodation, booking, {{ config.name }}">
+    <meta name="author" content="{{ config.name }}">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{% block og_title %}{{ config.name }} - Luxury Hotel{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Experience unparalleled luxury and comfort at {{ config.name }}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% if config.logo %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ config.logo.url }}">
+    {% endif %}
+    
+    <title>{% block title %}{{ config.name }} - Luxury Hotel Experience{% endblock %}</title>
+    
+    <!-- Favicon -->
+    {% if config.favicon %}
+    <link rel="icon" href="{{ config.favicon.url }}" type="image/x-icon">
+    {% endif %}
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '{{ config.primary_color|default:"#3b82f6" }}',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+            }
+            to { 
+                opacity: 1; 
+            }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Custom button styles */
+        .btn-primary {
+            @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 inline-flex items-center;
+        }
+        
+        .btn-outline {
+            @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 inline-flex items-center;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors" 
+      x-data="{ 
+          darkMode: localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches),
+          mobileMenuOpen: false,
+          toggleDarkMode() {
+              this.darkMode = !this.darkMode;
+              localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+              document.documentElement.classList.toggle('dark', this.darkMode);
+          }
+      }"
+      x-init="document.documentElement.classList.toggle('dark', darkMode)"
+      :class="{ 'dark': darkMode }">
+
+    <!-- Page Content -->
+    {% block content %}{% endblock %}
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Hotel Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        {% if config.logo %}
+                            <img src="{{ config.logo.url }}" alt="{{ config.name }}" class="h-10 w-auto">
+                        {% else %}
+                            <div class="text-2xl font-bold">{{ config.name }}</div>
+                        {% endif %}
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        {% trans "Experience luxury and comfort at our world-class hotel. We provide exceptional service and unforgettable memories for every guest." %}
+                    </p>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-primary-400"></i>
+                            <span class="text-gray-300">{{ config.address }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-primary-400"></i>
+                            <span class="text-gray-300">{{ config.phone }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-primary-400"></i>
+                            <span class="text-gray-300">{{ config.email }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">{% trans "Quick Links" %}</h3>
+                    <ul class="space-y-2">
+                        <li><a href="{% url 'website:home' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Home" %}</a></li>
+                        <li><a href="{% url 'website:rooms' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Rooms" %}</a></li>
+                        <li><a href="{% url 'website:services' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Services" %}</a></li>
+                        <li><a href="{% url 'website:about' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "About Us" %}</a></li>
+                        <li><a href="{% url 'website:contact' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Contact" %}</a></li>
+                        <li><a href="{% url 'accounts:login' %}" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Staff Portal" %}</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">{% trans "Services" %}</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Restaurant" %}</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Spa & Wellness" %}</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Fitness Center" %}</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Business Center" %}</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Event Planning" %}</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">{% trans "Airport Transfer" %}</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Media & Newsletter -->
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center space-x-6 mb-4 md:mb-0">
+                        <span class="text-gray-300">{% trans "Follow Us:" %}</span>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary-400 transition-colors">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Language Switcher & Dark Mode -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Dark Mode Toggle -->
+                        <button @click="toggleDarkMode()" 
+                                class="text-gray-300 hover:text-primary-400 transition-colors">
+                            <i class="fas fa-moon" x-show="!darkMode"></i>
+                            <i class="fas fa-sun" x-show="darkMode"></i>
+                        </button>
+                        
+                        <!-- Sign In Button -->
+                        <a href="{% url 'accounts:login' %}" 
+                           class="text-gray-300 hover:text-primary-400 transition-colors font-medium">
+                            <i class="fas fa-sign-in-alt mr-1"></i>
+                            {% trans "Sign In" %}
+                        </a>
+                        
+                        <!-- Sign Up Button -->
+                        <a href="{% url 'accounts:register' %}" 
+                           class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                            {% trans "Sign Up" %}
+                        </a>
+                        
+                        <span class="text-gray-300">{% trans "Language:" %}</span>
+                        <div class="flex space-x-2">
+                            <button onclick="setLanguage('en')" 
+                                    class="text-gray-300 hover:text-primary-400 transition-colors {% if LANGUAGE_CODE == 'en' %}text-primary-400{% endif %}">
+                                EN
+                            </button>
+                            <span class="text-gray-600">|</span>
+                            <button onclick="setLanguage('fr')" 
+                                    class="text-gray-300 hover:text-primary-400 transition-colors {% if LANGUAGE_CODE == 'fr' %}text-primary-400{% endif %}">
+                                FR
+                            </button>
+                            <span class="text-gray-600">|</span>
+                            <button onclick="setLanguage('sw')" 
+                                    class="text-gray-300 hover:text-primary-400 transition-colors {% if LANGUAGE_CODE == 'sw' %}text-primary-400{% endif %}">
+                                SW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © {{ "now"|date:"Y" }} {{ config.name }}. {% trans "All rights reserved." %}
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" 
+            class="fixed bottom-6 right-6 bg-primary-600 hover:bg-primary-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Language Forms (Hidden) -->
+    <form id="language-form-en" method="post" action="{% url 'set_language' %}" style="display: none;">
+        {% csrf_token %}
+        <input name="language" type="hidden" value="en">
+    </form>
+    <form id="language-form-fr" method="post" action="{% url 'set_language' %}" style="display: none;">
+        {% csrf_token %}
+        <input name="language" type="hidden" value="fr">
+    </form>
+    <form id="language-form-sw" method="post" action="{% url 'set_language' %}" style="display: none;">
+        {% csrf_token %}
+        <input name="language" type="hidden" value="sw">
+    </form>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+        
+        // Language switching function
+        function setLanguage(lang) {
+            document.getElementById('language-form-' + lang).submit();
+        }
+        
+        // Back to top functionality
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.add('opacity-0', 'invisible');
+                backToTopButton.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Show Django messages as toast notifications
+        {% if messages %}
+            {% for message in messages %}
+                showToast('{{ message|escapejs }}', '{{ message.tags }}');
+            {% endfor %}
+        {% endif %}
+        
+        // Toast notification function
+        function showToast(message, type = 'info', duration = 5000) {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+            
+            toast.className = `${colors[type]} text-white px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 slide-up fixed top-4 right-4 z-50 max-w-sm`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                <span class="flex-1">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, duration);
+        }
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

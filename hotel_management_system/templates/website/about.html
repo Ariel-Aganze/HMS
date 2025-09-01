@@ -1,0 +1,197 @@
+{% extends "website/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "About Us" %} - {{ config.name }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gray-900 py-24">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+             alt="About Us" class="w-full h-full object-cover opacity-60">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+            {{ story_title }}
+        </h1>
+        <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+            {{ story_content }}
+        </p>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {% for stat in stats %}
+            <div class="p-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:"100" }}">
+                <div class="text-4xl font-bold text-primary-600 mb-2">{{ stat.number }}</div>
+                <div class="text-gray-600 font-medium">{{ stat.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">
+                    {% trans "Our Story" %}
+                </h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    {% trans "Founded with a vision to redefine luxury hospitality, our hotel has been a beacon of excellence for over two decades. We believe that every guest deserves an extraordinary experience, combining timeless elegance with modern comfort." %}
+                </p>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    {% trans "Our commitment to exceptional service, attention to detail, and genuine hospitality has earned us recognition as one of the finest hotels in the region." %}
+                </p>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Hotel Exterior" class="rounded-2xl shadow-2xl">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Our Mission & Vision" %}
+            </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Mission -->
+            <div class="text-center p-8 bg-primary-50 rounded-2xl" data-aos="fade-up">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-600 rounded-full mb-6">
+                    <i class="fas fa-bullseye text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">{% trans "Our Mission" %}</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    {% trans "To provide unparalleled luxury hospitality experiences that exceed our guests' expectations, creating lasting memories through exceptional service, elegant accommodations, and genuine care." %}
+                </p>
+            </div>
+            
+            <!-- Vision -->
+            <div class="text-center p-8 bg-purple-50 rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-600 rounded-full mb-6">
+                    <i class="fas fa-eye text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">{% trans "Our Vision" %}</h3>
+                <p class="text-gray-600 leading-relaxed">
+                    {% trans "To be the world's most admired luxury hotel brand, setting the standard for hospitality excellence while fostering meaningful connections with our guests and communities." %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Meet Our Team" %}
+            </h2>
+            <p class="text-xl text-gray-600">
+                {% trans "Dedicated professionals committed to your exceptional experience" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Team Member 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                     alt="General Manager" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">James Anderson</h3>
+                    <p class="text-primary-600 font-medium mb-4">{% trans "General Manager" %}</p>
+                    <p class="text-gray-600 text-sm">
+                        {% trans "With over 15 years in luxury hospitality, James leads our team with passion and dedication to excellence." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Team Member 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b776?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                     alt="Executive Chef" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Maria Rodriguez</h3>
+                    <p class="text-primary-600 font-medium mb-4">{% trans "Executive Chef" %}</p>
+                    <p class="text-gray-600 text-sm">
+                        {% trans "Award-winning chef Maria creates culinary masterpieces using the finest local and international ingredients." %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Team Member 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                     alt="Concierge Manager" class="w-full h-64 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">David Thompson</h3>
+                    <p class="text-primary-600 font-medium mb-4">{% trans "Concierge Manager" %}</p>
+                    <p class="text-gray-600 text-sm">
+                        {% trans "David and his team ensure every guest request is handled with care and expertise, making your stay effortless." %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards & Recognition -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                {% trans "Awards & Recognition" %}
+            </h2>
+            <p class="text-xl text-gray-600">
+                {% trans "Honored for our commitment to excellence" %}
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="text-center p-6" data-aos="fade-up">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full mb-4">
+                    <i class="fas fa-award text-yellow-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Luxury Hotel Award" %}</h3>
+                <p class="text-sm text-gray-600">2023</p>
+            </div>
+            
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Sustainability Champion" %}</h3>
+                <p class="text-sm text-gray-600">2022</p>
+            </div>
+            
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
+                    <i class="fas fa-users text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "Guest Choice Award" %}</h3>
+                <p class="text-sm text-gray-600">2023</p>
+            </div>
+            
+            <div class="text-center p-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-4">
+                    <i class="fas fa-star text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">{% trans "5-Star Excellence" %}</h3>
+                <p class="text-sm text-gray-600">2021-2023</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

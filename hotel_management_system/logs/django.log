@@ -1,0 +1,1150 @@
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 302 0
+Internal Server Error: /en/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 510, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'get_current_language'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\website\views.py", line 6, in get
+    return render(request, 'website/coming_soon.html', {'title': 'Hotel Website'})
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 512, in parse
+    self.invalid_block_tag(token, command, parse_until)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 577, in invalid_block_tag
+    raise self.error(
+    ...<3 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 2: 'get_current_language'. Did you forget to register or load this tag?
+"GET /en/ HTTP/1.1" 500 190567
+"GET / HTTP/1.1" 302 0
+Internal Server Error: /en/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 510, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'get_current_language'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\website\views.py", line 6, in get
+    return render(request, 'website/coming_soon.html', {'title': 'Hotel Website'})
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 512, in parse
+    self.invalid_block_tag(token, command, parse_until)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 577, in invalid_block_tag
+    raise self.error(
+    ...<3 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Invalid block tag on line 2: 'get_current_language'. Did you forget to register or load this tag?
+"GET /en/ HTTP/1.1" 500 190293
+Not Found: /favicon.ico
+"GET /favicon.ico HTTP/1.1" 404 2702
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hotel_management\urls.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /en/ HTTP/1.1" 200 15961
+"GET /en/accounts/login/ HTTP/1.1" 200 17617
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/accounts/login/ HTTP/1.1" 200 17633
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /sw/accounts/login/ HTTP/1.1" 200 17617
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/accounts/login/ HTTP/1.1" 200 17633
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/accounts/login/ HTTP/1.1" 200 17617
+"GET /en/dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/en/dashboard/ HTTP/1.1" 302 0
+"GET /en/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17617
+Watching for file changes with StatReloader
+"GET /en/ HTTP/1.1" 200 15961
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/ HTTP/1.1" 200 15961
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /sw/ HTTP/1.1" 200 15961
+"GET /sw/accounts/login/ HTTP/1.1" 200 17617
+"GET /en/dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/en/dashboard/ HTTP/1.1" 302 0
+"GET /sw/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17617
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17617
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\views.py changed, reloading.
+Watching for file changes with StatReloader
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\views.py changed, reloading.
+Watching for file changes with StatReloader
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\admin.py changed, reloading.
+Watching for file changes with StatReloader
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\admin.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /en/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17513
+"GET /en/dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/en/dashboard/ HTTP/1.1" 302 0
+"GET /en/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17513
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/accounts/login/?next=/en/dashboard/ HTTP/1.1" 200 17529
+"GET /fr/admin HTTP/1.1" 301 0
+"GET /fr/admin/ HTTP/1.1" 302 0
+"GET /fr/admin/login/?next=/fr/admin/ HTTP/1.1" 200 4241
+"GET /static/admin/css/base.css HTTP/1.1" 200 22120
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+"GET /static/admin/css/login.css HTTP/1.1" 200 951
+"GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+"GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+"POST /fr/admin/login/?next=/fr/admin/ HTTP/1.1" 200 4490
+"POST /fr/admin/login/?next=/fr/admin/ HTTP/1.1" 302 0
+"GET /fr/admin/ HTTP/1.1" 200 12845
+"GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+"GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 581
+"GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+"GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+Internal Server Error: /en/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /en/dashboard/ HTTP/1.1" 500 307408
+Internal Server Error: /en/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /en/dashboard/ HTTP/1.1" 500 307134
+"GET /fr/admin/core/activitylog/ HTTP/1.1" 200 14771
+"GET /static/admin/css/changelists.css HTTP/1.1" 200 6878
+"GET /static/admin/js/jquery.init.js HTTP/1.1" 200 347
+"GET /static/admin/js/core.js HTTP/1.1" 200 6208
+"GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 9777
+"GET /static/admin/js/actions.js HTTP/1.1" 200 8076
+"GET /static/admin/js/urlify.js HTTP/1.1" 200 7887
+"GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1531
+"GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 285314
+"GET /static/admin/img/search.svg HTTP/1.1" 200 458
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /static/admin/js/filters.js HTTP/1.1" 200 978
+"GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 325171
+"GET /fr/admin/ HTTP/1.1" 200 12845
+"GET /fr/admin/accounts/user/ HTTP/1.1" 200 18123
+"GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 436
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 331
+"GET /static/admin/img/sorting-icons.svg HTTP/1.1" 200 1097
+"GET /fr/admin/accounts/user/1/change/ HTTP/1.1" 200 38010
+"GET /static/admin/css/forms.css HTTP/1.1" 200 8525
+"GET /static/admin/css/widgets.css HTTP/1.1" 200 11991
+"GET /static/admin/js/admin/DateTimeShortcuts.js HTTP/1.1" 200 19319
+"GET /static/admin/js/SelectFilter2.js HTTP/1.1" 200 15845
+"GET /static/admin/js/SelectBox.js HTTP/1.1" 200 4530
+"GET /static/admin/js/calendar.js HTTP/1.1" 200 9141
+"GET /static/admin/js/prepopulate_init.js HTTP/1.1" 200 586
+"GET /static/admin/img/icon-deletelink.svg HTTP/1.1" 200 392
+"GET /static/admin/js/change_form.js HTTP/1.1" 200 606
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /static/admin/img/icon-clock.svg HTTP/1.1" 200 677
+"GET /static/admin/img/icon-calendar.svg HTTP/1.1" 200 1086
+"GET /static/admin/img/selector-icons.svg HTTP/1.1" 200 3291
+"GET /static/admin/img/calendar-icons.svg HTTP/1.1" 200 2455
+"POST /fr/admin/accounts/user/1/change/ HTTP/1.1" 302 0
+"GET /fr/admin/accounts/user/ HTTP/1.1" 200 18358
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/accounts/usersession/ HTTP/1.1" 200 14024
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/hotelconfiguration/ HTTP/1.1" 200 13506
+"GET /fr/admin/core/hotelconfiguration/1/change/ HTTP/1.1" 200 26506
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"POST /fr/admin/core/hotelconfiguration/1/change/ HTTP/1.1" 200 26769
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"POST /fr/admin/core/hotelconfiguration/1/change/ HTTP/1.1" 200 26779
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/hotelconfiguration/1/history/ HTTP/1.1" 200 11443
+"GET /fr/admin/core/department/ HTTP/1.1" 200 14325
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/department/add/ HTTP/1.1" 200 14455
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/notification/ HTTP/1.1" 200 14805
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/notification/add/ HTTP/1.1" 200 17061
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/accounts/user/add/?_to_field=id&_popup=1 HTTP/1.1" 200 9713
+"GET /static/admin/css/unusable_password_field.css HTTP/1.1" 200 663
+"GET /static/admin/js/unusable_password_field.js HTTP/1.1" 200 1480
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/permission/ HTTP/1.1" 200 15002
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/core/permission/add/ HTTP/1.1" 200 16849
+"GET /fr/admin/jsi18n/ HTTP/1.1" 200 8634
+"GET /fr/admin/ HTTP/1.1" 200 13244
+"GET / HTTP/1.1" 302 0
+"GET /fr/ HTTP/1.1" 200 15961
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+"GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2842
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /sw/ HTTP/1.1" 200 15961
+"GET /sw/accounts/login/ HTTP/1.1" 302 0
+Internal Server Error: /sw/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /sw/dashboard/ HTTP/1.1" 500 307288
+"GET /sw/ HTTP/1.1" 200 15961
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/ HTTP/1.1" 200 15961
+"GET /fr/accounts/login/ HTTP/1.1" 302 0
+Internal Server Error: /fr/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /fr/dashboard/ HTTP/1.1" 500 307288
+"POST /fr/admin/logout/ HTTP/1.1" 200 3635
+"GET /static/admin/css/base.css HTTP/1.1" 304 0
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 304 0
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 304 0
+"GET /static/admin/css/responsive.css HTTP/1.1" 304 0
+"GET /static/admin/js/theme.js HTTP/1.1" 304 0
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 304 0
+"GET /fr/dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/fr/dashboard/ HTTP/1.1" 302 0
+"GET /fr/accounts/login/?next=/fr/dashboard/ HTTP/1.1" 200 17529
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/accounts/login/?next=/fr/dashboard/ HTTP/1.1" 200 17513
+"GET /sw/admin/logout/ HTTP/1.1" 302 0
+"GET /sw/admin/ HTTP/1.1" 302 0
+"GET /sw/admin/login/?next=/sw/admin/ HTTP/1.1" 200 4227
+"GET /static/admin/css/base.css HTTP/1.1" 304 0
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 304 0
+"GET /static/admin/js/theme.js HTTP/1.1" 304 0
+"GET /static/admin/css/login.css HTTP/1.1" 304 0
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 304 0
+"GET /static/admin/css/responsive.css HTTP/1.1" 304 0
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 304 0
+"POST /sw/admin/login/?next=/sw/admin/ HTTP/1.1" 302 0
+"GET /sw/admin/ HTTP/1.1" 200 13091
+"GET /static/admin/css/dashboard.css HTTP/1.1" 304 0
+"GET /static/admin/img/icon-changelink.svg HTTP/1.1" 304 0
+"GET /static/admin/img/icon-addlink.svg HTTP/1.1" 304 0
+"GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 304 0
+"GET /sw/admin/password_change/ HTTP/1.1" 200 12306
+"GET /static/admin/css/forms.css HTTP/1.1" 304 0
+"GET /static/admin/css/widgets.css HTTP/1.1" 304 0
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 302 0
+Internal Server Error: /en/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 163, in find_template
+    raise TemplateDoesNotExist(name, tried=tried)
+django.template.exceptions.TemplateDoesNotExist: website/base.html
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 109, in render
+    reraise(exc, self.backend)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 130, in reraise
+    raise new from exc
+django.template.exceptions.TemplateDoesNotExist: website/base.html
+"GET /en/ HTTP/1.1" 500 137528
+"GET / HTTP/1.1" 302 0
+Internal Server Error: /en/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 163, in find_template
+    raise TemplateDoesNotExist(name, tried=tried)
+django.template.exceptions.TemplateDoesNotExist: website/base.html
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 109, in render
+    reraise(exc, self.backend)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 130, in reraise
+    raise new from exc
+django.template.exceptions.TemplateDoesNotExist: website/base.html
+"GET /en/ HTTP/1.1" 500 137254
+"GET /en/ HTTP/1.1" 200 41133
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/ HTTP/1.1" 200 41143
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/ HTTP/1.1" 200 41133
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /sw/ HTTP/1.1" 200 41141
+"GET /sw/book/?check_in=2025-09-03&check_out=2025-09-05&adults=2&children=0 HTTP/1.1" 200 29417
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+"GET /sw/book/?check_in=2025-09-03&check_out=2025-09-05&adults=8&children=0 HTTP/1.1" 200 29417
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+"GET /sw/contact/ HTTP/1.1" 200 34814
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/ HTTP/1.1" 200 41143
+"GET /fr/book/ HTTP/1.1" 200 29364
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"GET /fr/rooms/ HTTP/1.1" 200 34614
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"GET /static/images/rooms/presidential.jpg HTTP/1.1" 404 2014
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+"GET /fr/about/ HTTP/1.1" 200 25839
+"GET /fr/contact/ HTTP/1.1" 200 34811
+"GET /fr/ HTTP/1.1" 200 41143
+"GET /fr/services/ HTTP/1.1" 200 37752
+"GET /static/images/services/restaurant.jpg HTTP/1.1" 404 2017
+"GET /static/images/services/gym.jpg HTTP/1.1" 404 1996
+"GET /static/images/services/spa.jpg HTTP/1.1" 404 1996
+"GET /static/images/services/concierge.jpg HTTP/1.1" 404 2014
+"GET /static/images/services/business.jpg HTTP/1.1" 404 2011
+"GET /static/images/services/pool.jpg HTTP/1.1" 404 1999
+"GET /fr/book/ HTTP/1.1" 200 29364
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+"GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2842
+"GET /fr/ HTTP/1.1" 200 41143
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+"GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 2842
+"GET /fr/ HTTP/1.1" 200 41949
+"GET /fr/accounts/login/ HTTP/1.1" 200 17529
+"GET /fr/book/ HTTP/1.1" 200 29364
+"GET /static/images/rooms/deluxe.jpg HTTP/1.1" 404 1996
+"GET /static/images/rooms/standard.jpg HTTP/1.1" 404 2002
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/ HTTP/1.1" 200 41939
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\urls.py changed, reloading.
+Watching for file changes with StatReloader
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\views.py changed, reloading.
+Watching for file changes with StatReloader
+D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\accounts\urls.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /en/ HTTP/1.1" 200 42661
+"GET /en/accounts/register/?next=/en/book/ HTTP/1.1" 200 23736
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /fr/accounts/register/?next=/en/book/ HTTP/1.1" 200 23751
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /sw/accounts/register/?next=/en/book/ HTTP/1.1" 200 23735
+"POST /set_language/ HTTP/1.1" 302 0
+"GET /en/accounts/register/?next=/en/book/ HTTP/1.1" 200 23736
+"GET /en/ HTTP/1.1" 200 42661
+"GET /en/accounts/login/ HTTP/1.1" 200 17513
+"GET /en/admin HTTP/1.1" 301 0
+"GET /en/admin/ HTTP/1.1" 302 0
+"GET /en/admin/login/?next=/en/admin/ HTTP/1.1" 200 4185
+"GET /static/admin/css/base.css HTTP/1.1" 200 22120
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2808
+"GET /static/admin/css/login.css HTTP/1.1" 200 951
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2810
+"GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+"GET /static/admin/js/theme.js HTTP/1.1" 200 1653
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+"GET /en/ HTTP/1.1" 200 42661
+"POST /en/admin/login/?next=/en/admin/ HTTP/1.1" 302 0
+"GET /en/admin/ HTTP/1.1" 200 13003
+"GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+"GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 200 581
+"GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+"GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+"GET /en/dashboard HTTP/1.1" 301 0
+Internal Server Error: /en/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /en/dashboard/ HTTP/1.1" 500 307968
+"GET /en/ HTTP/1.1" 200 44295
+"GET /en/accounts/register/?next=/en/book/ HTTP/1.1" 302 0
+Internal Server Error: /en/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /en/dashboard/ HTTP/1.1" 500 308122
+"GET /en/accounts/register/?next=/en/book/ HTTP/1.1" 302 0
+Internal Server Error: /en/dashboard/
+Traceback (most recent call last):
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\contrib\auth\mixins.py", line 73, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\views\generic\base.py", line 144, in dispatch
+    return handler(request, *args, **kwargs)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\core\views.py", line 60, in get
+    return render(request, self.template_name, context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\backends\django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 1016, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 977, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 134, in render
+    compiled_parent = self.get_parent(context)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 131, in get_parent
+    return self.find_template(parent, context)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 109, in find_template
+    template, origin = context.template.engine.find_template(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        template_name,
+        ^^^^^^^^^^^^^^
+        skip=history,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loaders\base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 196, in compile_nodelist
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 299, in do_extends
+    nodelist = parser.parse()
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 518, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 516, in parse
+    compiled_result = compile_func(self, token)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\loader_tags.py", line 234, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 489, in parse
+    raise self.error(token, e)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 487, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 609, in compile_filter
+    return FilterExpression(token, self)
+  File "D:\OWN PROJECTS\HOTEL MANAGEMENT SYSTEM\HMS\hotel_management_system\hms_env\Lib\site-packages\django\template\base.py", line 682, in __init__
+    raise TemplateSyntaxError(
+    ...<2 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Could not parse some characters: request.resolver_match.namespace| == 'reservations'||yesno:'true,false'
+"GET /en/dashboard/ HTTP/1.1" 500 308122
